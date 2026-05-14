@@ -5,11 +5,13 @@ class AuxData extends RefCounted:
     var position: Vector2 = Vector2.ZERO
     var title: String = ""
     var output_to_node_id: String = ""
+    var source_line: int = -1
     
     func duplicate(include_parent: bool = false) -> AuxData:
         var new_aux_data: = AuxData.new()
         new_aux_data.position = position
         new_aux_data.title = title
+        new_aux_data.source_line = source_line
         if include_parent:
             new_aux_data.output_to_node_id = output_to_node_id
         return new_aux_data

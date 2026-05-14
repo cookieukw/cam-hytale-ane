@@ -85,12 +85,38 @@ func _normal_load(json_file_path: String, loaded_callback: Callable) -> void:
     after_loaded.emit()
     has_unsaved_changes = false
 
+static func build_node_line_map(json_text: String) -> Dictionary:
+    var line_map: Dictionary = {}
+    var lines: = json_text.split("\n")
+    var node_id_key: = "\"$NodeId\""
+    for line_idx in lines.size():
+        var line: = lines[line_idx]
+        if node_id_key in line:
+            # Extract the value: "$NodeId": "some-id-string"
+            var key_pos: = line.find(node_id_key)
+            var after_key: = line.substr(key_pos + node_id_key.length())
+            var colon_pos: = after_key.find(":")
+            if colon_pos < 0:
+                continue
+            var after_colon: = after_key.substr(colon_pos + 1).strip_edges()
+            if not after_colon.begins_with("\""):
+                continue
+            var id_start: = after_colon.find("\"") + 1
+            var id_end: = after_colon.find("\"", id_start)
+            if id_end <= id_start:
+                continue
+            var node_id: = after_colon.substr(id_start, id_end - id_start)
+            if node_id and not line_map.has(node_id):
+                line_map[node_id] = line_idx + 1  # 1-based
+    return line_map
+
 func _load_from_json_file(json_file_path: String, loaded_callback: Callable) -> Dictionary:
     var file = FileAccess.open(json_file_path, FileAccess.READ)
     if not file:
         push_error("Error opening JSON file %s" % json_file_path)
         return {}
-    var parsed_json_data: Variant = JSON.parse_string(file.get_as_text())
+    var raw_text: = file.get_as_text()
+    var parsed_json_data: Variant = JSON.parse_string(raw_text)
     if not parsed_json_data:
         push_error("Error parsing JSON")
         return {}
@@ -98,5 +124,6 @@ func _load_from_json_file(json_file_path: String, loaded_callback: Callable) -> 
         push_error("JSON data is not a dictionary")
         return {}
     if loaded_callback.is_valid():
-        loaded_callback.call(parsed_json_data)
+        var node_line_map: Dictionary = build_node_line_map(raw_text)
+        loaded_callback.call(parsed_json_data, node_line_map)
     return parsed_json_data as Dictionary

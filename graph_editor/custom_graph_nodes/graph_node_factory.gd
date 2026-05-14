@@ -19,7 +19,7 @@ func new_graph_node_name(base_name: String) -> String:
     global_gn_counter += 1
     return "%s--%d" % [base_name, global_gn_counter]
 
-func make_new_graph_node_for_asset_node(asset_node: HyAssetNode, is_newly_created: bool, at_position: Vector2, centered: bool = false) -> CustomGraphNode:
+func make_new_graph_node_for_asset_node(asset_node: HyAssetNode, is_newly_created: bool, at_position: Vector2, centered: bool = false, source_line: int = -1) -> CustomGraphNode:
     var graph_node: CustomGraphNode
 
     var is_special: = special_gn_factory.should_be_special_gn(asset_node)
@@ -57,10 +57,27 @@ func make_new_graph_node_for_asset_node(asset_node: HyAssetNode, is_newly_create
         push_warning("No theme color variant found for color '%s'" % theme_var_color)
         print_debug("No theme color variant found for color '%s'" % theme_var_color)
     
+    if source_line > 0:
+        _inject_line_number_label(graph_node, source_line)
+    
     if centered:
         graph_node.position_offset -= graph_node.size / 2
     
     return graph_node
+
+func _inject_line_number_label(graph_node: CustomGraphNode, source_line: int) -> void:
+    var titlebar: = graph_node.get_titlebar_hbox()
+    if not titlebar:
+        return
+    var line_label: = Label.new()
+    line_label.name = "SourceLineLabel"
+    line_label.text = "#%d" % source_line
+    line_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    line_label.add_theme_font_size_override("font_size", 10)
+    line_label.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
+    line_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    titlebar.add_child(line_label)
+    graph_node.set_meta("source_line", source_line)
 
 func setup_base_output_input_info(graph_node: CustomGraphNode, asset_node: HyAssetNode, node_schema: Dictionary) -> void:
     graph_node.slots_start_at_index = 0

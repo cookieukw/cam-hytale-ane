@@ -113,6 +113,10 @@ var serialized_pos_offset: Vector2 = Vector2.ZERO
 
 var remove_all_point_zero: bool = true
 
+## Maps $NodeId strings to their 1-based source line number in the loaded JSON file.
+## Set before deserializing and cleared afterward by the editor.
+var node_line_map: Dictionary = {}
+
 static func get_unique_an_id(prefix: String) -> String:
     return "%s-%s" % [prefix, Util.unique_id_string()]
 
@@ -302,7 +306,10 @@ func deserialize_entire_graph(graph_data: Dictionary) -> EntireGraphParseResult:
 func create_node_aux_data_from_node_meta(node_meta: Dictionary) -> Dictionary[String, HyAssetNode.AuxData]:
     var aux_data: Dictionary[String, HyAssetNode.AuxData] = {}
     for node_id in node_meta.keys():
-        aux_data[node_id] = create_node_aux_data(node_meta[node_id])
+        var ad: = create_node_aux_data(node_meta[node_id])
+        if node_line_map.has(node_id):
+            ad.source_line = node_line_map[node_id]
+        aux_data[node_id] = ad
     return aux_data
 
 func create_node_aux_data(node_meta: Dictionary) -> HyAssetNode.AuxData:

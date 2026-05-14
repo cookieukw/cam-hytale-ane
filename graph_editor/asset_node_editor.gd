@@ -526,11 +526,12 @@ func prompt_and_load_file(json_file_path: String) -> void:
         var has_cur: = file_helper.has_cur_file()
         popup_menu_root.show_save_confirm(prompt_text, has_cur, file_helper.load_json_file.bind(json_file_path, on_got_loaded_data))
 
-func on_got_loaded_data(graph_data: Dictionary) -> void:
+func on_got_loaded_data(graph_data: Dictionary, node_line_map: Dictionary = {}) -> void:
     if is_loaded:
         clear_loaded_graph()
     serializer.serialized_pos_scale = json_positions_scale
     serializer.serialized_pos_offset = Vector2.ZERO
+    serializer.node_line_map = node_line_map
     var parse_graph_result: = serializer.deserialize_entire_graph(graph_data) as CHANE_HyAssetNodeSerializer.EntireGraphParseResult
     if not parse_graph_result.success:
         file_helper.editing_new_file()
@@ -545,7 +546,8 @@ func on_got_loaded_data(graph_data: Dictionary) -> void:
         update_main_window_title()
     
     new_session_started()
-    
+    serializer.node_line_map = {}
+
 func new_session_started() -> void:
     ANESettings.root_node_changed(get_root_theme_color(), true)
 
@@ -1180,7 +1182,8 @@ func make_new_default_graph_node_for_an(asset_node: HyAssetNode, at_pos_offset: 
 func make_graph_node_for_an(asset_node: HyAssetNode, at_pos_offset: Vector2, centered: bool = false, aux_data_dict: Dictionary[String, HyAssetNode.AuxData] = {}) -> CustomGraphNode:
     if not aux_data_dict:
         aux_data_dict = asset_node_aux_data
-    var new_gn: CustomGraphNode = graph_node_factory.make_new_graph_node_for_asset_node(asset_node, false, at_pos_offset, centered)
+    var source_line: int = aux_data_dict[asset_node.an_node_id].source_line if aux_data_dict.has(asset_node.an_node_id) else -1
+    var new_gn: CustomGraphNode = graph_node_factory.make_new_graph_node_for_asset_node(asset_node, false, at_pos_offset, centered, source_line)
     aux_data_dict[asset_node.an_node_id].position = new_gn.position_offset
     return new_gn
 
