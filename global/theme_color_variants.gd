@@ -17,8 +17,20 @@ var base_theme_base_color: Color
             _theme_color_names.append(key)
             _theme_color_colors.append(value[key])
 
-@export_storage var _theme_color_names: Array[String] = ["grey", "light-green"]
-@export_storage var _theme_color_colors: Array[Color] = [Color(0.44, 0.44, 0.44), Color(0.147, 0.474, 0.242)]
+@export_storage var _theme_color_names: Array[String] = ["zinc-950", "zinc-900", "zinc-800", "zinc-400", "blue-accent", "purple", "orange", "yellow", "blue", "green", "red"]
+@export_storage var _theme_color_colors: Array[Color] = [
+    Color("#09090b"), # zinc-950
+    Color("#18181b"), # zinc-900
+    Color("#27272a"), # zinc-800
+    Color("#a1a1aa"), # zinc-400
+    Color("#3b82f6"), # blue-accent
+    Color("#a855f7"), # purple
+    Color("#f97316"), # orange
+    Color("#eab308"), # yellow
+    Color("#3b82f6"), # blue
+    Color("#22c55e"), # green
+    Color("#ef4444")  # red
+]
 
 var custom_theme_colors: Dictionary[String, Color] = {}
 
@@ -97,26 +109,24 @@ func _make_theme_color_variant(color_name: String, color_color: Color) -> void:
         var colored_sb: StyleBoxFlat = base_theme.get_stylebox(sb_name, sb_class).duplicate()
         if do_bg_col:
             var bg_alpha: float = colored_sb.bg_color.a
-            var shade_ratio: float = colored_sb.bg_color.ok_hsl_l / base_theme_base_color_l
-            var sat_ratio: float = colored_sb.bg_color.ok_hsl_s / base_theme_base_color_s
-            colored_sb.bg_color = Color.from_ok_hsl(new_h, sat_ratio * new_s, shade_ratio * new_l, bg_alpha)
+            var base_l: float = colored_sb.bg_color.ok_hsl_l
+        
+            colored_sb.bg_color = Color.from_ok_hsl(new_h, new_s, base_l, bg_alpha)
         if do_border_col:
             var border_alpha: float = colored_sb.border_color.a
-            var shade_ratio: float = colored_sb.border_color.ok_hsl_l / base_theme_base_color_l
-            var border_l: float = shade_ratio * new_l
+            var base_border_l: float = colored_sb.border_color.ok_hsl_l
+            var final_border_l: float = base_border_l
             if lighter_border:
-                border_l = max(border_l, pow(border_l, 0.4))
-            var sat_ratio: float = colored_sb.border_color.ok_hsl_s / base_theme_base_color_s
-            colored_sb.border_color = Color.from_ok_hsl(new_h, sat_ratio * new_s, border_l, border_alpha)
+                final_border_l = clamp(final_border_l + 0.1, 0.0, 1.0)
+            colored_sb.border_color = Color.from_ok_hsl(new_h, new_s, final_border_l, border_alpha)
         new_theme.set_stylebox(sb_name, sb_class, colored_sb)
     
     var make_recolors: = func(color_names: Array, theme_class: String) -> void:
         for col_name in color_names:
             var base_theme_version: Color = base_theme.get_color(col_name, theme_class)
             var alpha: float = base_theme_version.a
-            var shade_ratio: float = base_theme_version.ok_hsl_l / base_theme_base_color_l
-            var sat_ratio: float = base_theme_version.ok_hsl_s / base_theme_base_color_s
-            new_theme.set_color(col_name, theme_class, Color.from_ok_hsl(new_h, sat_ratio * new_s, shade_ratio * new_l, alpha))
+            var base_l: float = base_theme_version.ok_hsl_l
+            new_theme.set_color(col_name, theme_class, Color.from_ok_hsl(new_h, new_s, base_l, alpha))
     
     make_colored_duplicate_sb_flat.call("menu_panel", "GraphEdit", true)
     

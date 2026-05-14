@@ -2,19 +2,29 @@
 
 [ext_resource type="Script" uid="uid://b7lb2mxxqf1uj" path="res://ui/popup_menus/save_confirm.gd" id="1_8d1wx"]
 [ext_resource type="Texture2D" uid="uid://c5yfuettbwecl" path="res://ui/assets/x_icon.tres" id="2_fbx6x"]
-[ext_resource type="Theme" uid="uid://cavvrgn7xx6ho" path="res://ui/assets/theme/default/grey_theme.tres" id="3_m23x3"]
+
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cqfq"]
-bg_color = Color(0.32915878, 0.32915822, 0.3291585, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.09, 0.09, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15, 0.15, 0.16, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yaehf"]
-bg_color = Color(0.7835238, 0.78352326, 0.7835235, 1)
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.035, 0.035, 0.043, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15, 0.15, 0.16, 1)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="SaveConfirm" type="PanelContainer" unique_id=1313053296]
 visible = false
@@ -60,7 +70,6 @@ layout_mode = 2
 [node name="Prompt" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=913948325]
 custom_minimum_size = Vector2(100, 10)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 autowrap_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1870994527]
@@ -72,7 +81,6 @@ theme_override_constants/margin_bottom = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=2024689006]
 layout_mode = 2
-theme = ExtResource("3_m23x3")
 
 [node name="SaveBtn" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=589116408]
 layout_mode = 2

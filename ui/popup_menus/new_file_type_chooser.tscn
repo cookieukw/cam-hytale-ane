@@ -1,19 +1,29 @@
 [gd_scene format=3 uid="uid://d0lsk14qu5fi4"]
 
 [ext_resource type="Script" uid="uid://bbhpphioejxw1" path="res://ui/popup_menus/new_file_type_chooser.gd" id="1_fataj"]
-[ext_resource type="Theme" uid="uid://cavvrgn7xx6ho" path="res://ui/assets/theme/default/grey_theme.tres" id="2_pcht5"]
+
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cqfq"]
-bg_color = Color(0.32915878, 0.32915822, 0.3291585, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.09, 0.09, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15, 0.15, 0.16, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yaehf"]
-bg_color = Color(0.7835238, 0.78352326, 0.7835235, 1)
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.035, 0.035, 0.043, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15, 0.15, 0.16, 1)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="NewFileTypeChooser" type="PanelContainer" unique_id=944013177]
 visible = false
@@ -43,10 +53,10 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer" unique_id=842230318]
 layout_mode = 2
-theme = ExtResource("2_pcht5")
 
 [node name="ButtonContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=406271894]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Button" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=1618665656]
 layout_mode = 2
@@ -65,6 +75,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="NewFileOpenButton" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=910117556]
+custom_minimum_size = Vector2(100, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Open File"
@@ -74,6 +85,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="CancelBtn" type="Button" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1714703184]
+custom_minimum_size = Vector2(100, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Cancel"

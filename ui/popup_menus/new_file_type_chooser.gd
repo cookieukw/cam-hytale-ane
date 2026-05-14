@@ -21,7 +21,7 @@ func create_buttons() -> void:
     
     for workspace_id in workspace_ids:
         var choose_type_btn: Button = Button.new()
-        choose_type_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+        choose_type_btn.size_flags_horizontal = Control.SIZE_FILL
         choose_type_btn.name = "Btn_%s" % workspace_id.capitalize()
         choose_type_btn.text = workspace_id
         choose_type_btn.pressed.connect(choose_type_btn_pressed.bind(workspace_id))
