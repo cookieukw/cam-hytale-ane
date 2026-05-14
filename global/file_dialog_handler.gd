@@ -78,6 +78,9 @@ func on_save_dialog_closed(file_dialog: FileDialog) -> void:
     file_dialog.queue_free()
 
 func on_file_save_location_selected(path: String, file_dialog: FileDialog) -> void:
+    if not path.ends_with(".json"):
+        path += ".json"
+        
     requested_save_file.emit(path)
     
     save_favorite_and_recent(path)
